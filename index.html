@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualización de Términos · Microsoft</title>
+    <style>
+        /* ----- Reset y variables ----- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --ms-blue: #0067b8;
+            --ms-blue-dark: #004a87;
+            --ms-blue-light: #00a4ef;
+            --card-bg: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --border-color: #d0cecc;
+            --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.25);
+            --shadow-lg: 0 25px 50px rgba(0, 0, 0, 0.4);
+            --radius-card: 16px;
+            --radius-btn: 6px;
+        }
+
+        /* ----- Fondo con patrón SVG dinámico ----- */
+        body {
+            background:
+                radial-gradient(circle at 20% 30%, rgba(0, 103, 184, 0.15), transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0, 164, 239, 0.12), transparent 50%),
+                linear-gradient(135deg, #0a0a1a 0%, #141428 50%, #1e1e3a 100%);
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: 20px;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Capa de patrón sutil */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='none'/%3E%3Ccircle cx='40' cy='40' r='28' fill='%23ffffff' opacity='0.025'/%3E%3Ccircle cx='15' cy='15' r='8' fill='%23ffffff' opacity='0.03'/%3E%3Ccircle cx='65' cy='65' r='12' fill='%23ffffff' opacity='0.02'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ----- Tarjeta principal ----- */
+        .card {
+            position: relative;
+            z-index: 1;
+            background-color: var(--card-bg);
+            max-width: 460px;
+            width: 100%;
+            text-align: center;
+            padding: 48px 40px 42px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-lg), var(--shadow-sm);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            animation: cardEntrance 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 32px 60px rgba(0, 0, 0, 0.45), 0 10px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ----- Logotipo ----- */
+        .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s 0.15s both;
+        }
+
+        .logo svg {
+            display: block;
+        }
+
+        /* ----- Título ----- */
+        .title {
+            font-size: 28px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 26px;
+            color: var(--text-primary);
+            letter-spacing: -0.3px;
+            animation: fadeIn 0.8s 0.2s both;
+        }
+
+        /* ----- Ilustración ----- */
+        .illustration {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 28px;
+            animation: fadeIn 0.8s 0.3s both;
+        }
+
+        .illustration svg {
+            width: 150px;
+            height: 150px;
+            filter: drop-shadow(0 6px 12px rgba(0, 103, 184, 0.15));
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .illustration svg {
+            transform: scale(1.03);
+        }
+
+        /* ----- Descripción ----- */
+        .description {
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--text-secondary);
+            margin-bottom: 34px;
+            animation: fadeIn 0.8s 0.35s both;
+        }
+
+        /* ----- Botón principal ----- */
+        .btn-primary {
+            display: block;
+            width: 100%;
+            padding: 14px 20px;
+            background-color: var(--ms-blue);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: var(--radius-btn);
+            transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+            margin-bottom: 20px;
+            border: none;
+            cursor: pointer;
+            animation: fadeIn 0.8s 0.4s both;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--ms-blue-dark);
+            box-shadow: 0 6px 16px rgba(0, 103, 184, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(0, 103, 184, 0.3);
+        }
+
+        /* ----- Enlace secundario ----- */
+        .link-secondary {
+            display: inline-block;
+            color: var(--ms-blue);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            border-bottom: 1px solid transparent;
+            animation: fadeIn 0.8s 0.45s both;
+        }
+
+        .link-secondary:hover {
+            text-decoration: underline;
+            color: var(--ms-blue-dark);
+            border-bottom-color: var(--ms-blue-dark);
+        }
+
+        /* ----- Animación de entrada común ----- */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ----- Responsive fino ----- */
+        @media (max-width: 420px) {
+            .card {
+                padding: 36px 24px 32px;
+            }
+
+            .title {
+                font-size: 24px;
+            }
+
+            .illustration svg {
+                width: 120px;
+                height: 120px;
+            }
+
+            .description {
+                font-size: 14px;
+            }
+        }
+
+        /* ----- Accesibilidad: focus visible ----- */
+        .btn-primary:focus-visible,
+        .link-secondary:focus-visible {
+            outline: 2px solid var(--ms-blue-light);
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="card">
+        <!-- Logotipo Microsoft -->
+        <div class="logo">
+            <svg width="120" height="26" viewBox="0 0 120 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Microsoft">
+                <rect x="0" y="0" width="11" height="11" fill="#F25022"></rect>
+                <rect x="12" y="0" width="11" height="11" fill="#7FBA00"></rect>
+                <rect x="0" y="12" width="11" height="11" fill="#00A4EF"></rect>
+                <rect x="12" y="12" width="11" height="11" fill="#FFB900"></rect>
+                <text x="30" y="18" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#1a1a1a">Microsoft</text>
+            </svg>
+        </div>
+
+        <!-- Título -->
+        <h1 class="title">Estamos actualizando nuestros términos</h1>
+
+        <!-- Ilustración vectorial renovada -->
+        <div class="illustration">
+            <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Documento actualizado">
+                <defs>
+                    <linearGradient id="docGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#0067b8;stop-opacity:0.18"/>
+                        <stop offset="100%" style="stop-color:#00a4ef;stop-opacity:0.08"/>
+                    </linearGradient>
+                    <linearGradient id="checkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#0067b8"/>
+                        <stop offset="100%" style="stop-color:#00a4ef"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Fondo redondeado -->
+                <rect x="22" y="24" width="106" height="102" rx="14" fill="url(#docGrad)"/>
+
+                <!-- Hoja de documento -->
+                <rect x="38" y="38" width="74" height="72" rx="8" fill="#ffffff" stroke="#0067b8" stroke-width="2.5" opacity="0.9"/>
+                <line x1="52" y1="58" x2="98" y2="58" stroke="#0067b8" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+                <line x1="52" y1="72" x2="90" y2="72" stroke="#0067b8" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+                <line x1="52" y1="86" x2="80" y2="86" stroke="#0067b8" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+
+                <!-- Círculo de verificación -->
+                <circle cx="106" cy="96" r="17" fill="url(#checkGrad)"/>
+                <path d="M98.5 96.5 L103.5 101.5 L114 90" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+                <!-- Pequeños acentos decorativos -->
+                <circle cx="30" cy="36" r="3" fill="#00a4ef" opacity="0.5"/>
+                <circle cx="122" cy="40" r="2.5" fill="#0067b8" opacity="0.4"/>
+                <circle cx="32" cy="118" r="2" fill="#00a4ef" opacity="0.35"/>
+            </svg>
+        </div>
+
+        <!-- Texto descriptivo -->
+        <p class="description">
+            Como parte de nuestros esfuerzos por mejorar su experiencia con Microsoft, queremos informarle de que se actualizó el Contrato de servicios de Microsoft.
+        </p>
+
+        <!-- Botón principal → login.html -->
+        <a href="login.html" class="btn-primary">Siguiente</a>
+
+        <!-- Enlace inferior → login.html -->
+        <a href="login.html" class="link-secondary">Más información sobre estas actualizaciones</a>
+    </main>
+
+</body>
+</html>
